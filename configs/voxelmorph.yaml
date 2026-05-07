@@ -1,0 +1,30 @@
+# VoxelMorph registration configuration
+# Reference: Balakrishnan et al., VoxelMorph, IEEE TMI 2019
+
+model:
+  name: voxelmorph
+  enc_nf: [16, 32, 32, 32]        # encoder feature maps (4 stages, stride-2)
+  dec_nf: [32, 32, 32, 32, 32, 16, 16]  # decoder feature maps
+  int_steps: 7                    # scaling-and-squaring steps (0 = non-diffeomorphic)
+
+training:
+  # Path to a pretrained model.state_dict() checkpoint.
+  # Run training first (see notebooks/), then set this path.
+  checkpoint: ""
+  epochs: 500
+  batch_size: 1
+  lr: 0.0001
+  dataset: ixi   # ixi | oasis
+
+loss:
+  image:
+    name: lcc
+    weight: 1.0
+    window_size: 9
+  regularization:
+    name: l2_grad
+    weight: 0.01
+
+inference:
+  save_warped: true
+  save_field: true

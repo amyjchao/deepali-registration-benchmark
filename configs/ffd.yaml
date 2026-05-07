@@ -1,0 +1,41 @@
+# Free-form deformation (FFD) registration configuration
+# Mirrors Deepali's FFD example conventions.
+
+model:
+  name: ffd
+  # B-spline control point spacing in mm (isotropic)
+  # Coarse-to-fine: list of spacings for pyramid levels
+  control_point_spacing: [20, 10, 5]
+
+optimizer:
+  name: adam
+  max_iter: 500
+  lr: 0.01
+
+loss:
+  image:
+    # Normalized cross-correlation
+    name: ncc
+    weight: 1.0
+    # Local window radius for NCC
+    window_size: 9
+  regularization:
+    # Bending energy penalty on the deformation field
+    name: bending_energy
+    weight: 0.0001
+
+pyramid:
+  # Number of resolution levels (coarsest to finest)
+  num_levels: 3
+  # Gaussian smoothing sigma at each level (voxels)
+  sigma: [4, 2, 1]
+
+sampling:
+  # Whether to use a spatial transformer for differentiable resampling
+  mode: bilinear
+  padding_mode: border
+
+output:
+  # Save warped image and displacement field
+  save_warped: true
+  save_field: true

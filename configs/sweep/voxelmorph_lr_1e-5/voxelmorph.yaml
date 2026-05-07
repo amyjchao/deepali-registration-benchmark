@@ -1,0 +1,33 @@
+inference:
+  save_field: true
+  save_warped: true
+loss:
+  image:
+    name: lcc
+    weight: 1.0
+    window_size: 9
+  regularization:
+    name: l2_grad
+    weight: 0.01
+model:
+  dec_nf:
+  - 32
+  - 32
+  - 32
+  - 32
+  - 32
+  - 16
+  - 16
+  enc_nf:
+  - 16
+  - 32
+  - 32
+  - 32
+  int_steps: 7
+  name: voxelmorph
+training:
+  batch_size: 1
+  checkpoint: ''
+  dataset: ixi
+  epochs: 100
+  lr: 1.0e-05

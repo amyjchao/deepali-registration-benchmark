@@ -1,0 +1,25 @@
+model:
+  enc_nf: [16, 32, 32, 32]
+  dec_nf: [32, 32, 32, 32, 32, 16, 16]
+  int_steps: 7
+
+training:
+  checkpoint: "results/checkpoints/cyclemorph/cyclemorph_best.pth"
+  epochs: 500
+  batch_size: 1
+  lr: 0.0001
+  dataset: ixi            # ixi | verse2020
+
+loss:
+  image:
+    name: lcc
+    weight: 1.0
+    window_size: 9
+  regularization:
+    name: l2_grad
+    weight: 0.01
+  cycle_weight: 1.0       # weight for cycle-consistency reconstruction loss
+
+inference:
+  save_warped: true
+  save_field: true

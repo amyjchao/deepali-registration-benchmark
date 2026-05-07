@@ -1,0 +1,8 @@
+hf-deepali
+torch
+SimpleITK
+nibabel
+numpy
+pandas
+matplotlib
+pyyaml

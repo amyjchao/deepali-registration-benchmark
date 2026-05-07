@@ -1,0 +1,32 @@
+# Stationary Velocity Free-Form Deformation (SV-FFD) registration configuration.
+# Classical iterative method — no training required.
+# Velocity field is parameterised on a coarse B-spline control point grid
+# (implicit smoothness) and integrated via scaling-and-squaring.
+
+model:
+  stride: [8, 4, 2]    # control-point spacing (voxels) per pyramid level
+
+svf:
+  num_steps: 7          # scaling-and-squaring steps (2^7 = 128 sub-steps)
+
+optimizer:
+  name: adam
+  lr: 0.01
+  max_iter: 500
+
+loss:
+  image:
+    name: lcc
+    weight: 1.0
+    window_size: 9
+  regularization:
+    name: bending_energy
+    weight: 0.001        # applied to dense velocity field via BendingEnergy
+
+pyramid:
+  num_levels: 3
+  sigma: [4.0, 2.0, 1.0]   # Gaussian smoothing (voxels) per level
+
+output:
+  save_warped: true
+  save_field: true

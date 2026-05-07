@@ -1,0 +1,23 @@
+loss:
+  image:
+    name: lcc
+    weight: 1.0
+    window_size: 9
+  regularization:
+    name: l2_grad
+    weight: 0.001
+optimizer:
+  lr: 0.01
+  max_iter: 500
+  name: adam
+output:
+  save_field: true
+  save_warped: true
+pyramid:
+  num_levels: 3
+  sigma:
+  - 4.0
+  - 2.0
+  - 1.0
+svf:
+  num_steps: 7

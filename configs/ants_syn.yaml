@@ -1,0 +1,6 @@
+syn:
+  grad_step: 0.1
+  flow_sigma: 3
+  metric: CC
+  sampling: 4
+  iterations: [40, 20, 10]

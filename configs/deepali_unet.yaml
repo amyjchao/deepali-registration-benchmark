@@ -1,0 +1,31 @@
+# DeepAli U-Net registration configuration
+# Architecture reference: Ipekutku (2024)
+# https://github.com/ipekutku/deepali-image-registration
+
+model:
+  name: deepali_unet
+  enc_nf: [16, 32, 32, 32, 32]          # 5-layer encoder (vs 4 in VoxelMorph)
+  dec_nf: [32, 32, 32, 32, 32, 32, 16, 16]
+  int_steps: 7                           # scaling-and-squaring steps
+
+training:
+  # Path to a pretrained model.state_dict() checkpoint.
+  # Run training first (see notebooks/), then set this path.
+  checkpoint: ""
+  epochs: 500
+  batch_size: 1
+  lr: 0.0001
+  dataset: ixi   # ixi | oasis
+
+loss:
+  image:
+    name: lcc
+    weight: 1.0
+    window_size: 9
+  regularization:
+    name: l2_grad
+    weight: 0.005   # Ipekutku default smoothness_weight
+
+inference:
+  save_warped: true
+  save_field: true

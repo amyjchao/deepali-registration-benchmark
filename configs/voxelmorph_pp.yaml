@@ -1,0 +1,30 @@
+model:
+  enc_nf: [16, 32, 32, 32]
+  dec_nf: [32, 32, 32, 32, 32, 16, 16]
+  int_steps: 7
+
+training:
+  checkpoint: "results/checkpoints/voxelmorph/voxelmorph_best.pth"
+  epochs: 500
+  batch_size: 1
+  lr: 0.0001
+  dataset: ixi            # ixi | verse2020
+
+instance_opt:
+  steps: 100
+  lr: 0.001
+  reg_weight: 0.01
+  lcc_window: 9
+
+loss:
+  image:
+    name: lcc
+    weight: 1.0
+    window_size: 9
+  regularization:
+    name: l2_grad
+    weight: 0.01
+
+inference:
+  save_warped: true
+  save_field: true

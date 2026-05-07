@@ -1,0 +1,26 @@
+loss:
+  image:
+    name: ncc
+    weight: 1.0
+    window_size: 9
+  regularization:
+    name: bending_energy
+    weight: 0.0001
+model:
+  control_point_spacing:
+  - 32
+  name: ffd
+optimizer:
+  lr: 0.01
+  max_iter: 500
+  name: adam
+output:
+  save_field: true
+  save_warped: true
+pyramid:
+  num_levels: 1
+  sigma:
+  - 1
+sampling:
+  mode: bilinear
+  padding_mode: border
