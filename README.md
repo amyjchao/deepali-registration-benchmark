@@ -68,5 +68,4 @@ python scripts/evaluate.py --results results/
 ## Report
 
 See [`docs/report.md`](docs/report.md) for the full research report, including experimental
-results, ablation studies, and discussion. A MICCAI-format LaTeX version is at
-[`docs/latex/report.tex`](docs/latex/report.tex).
+results, ablation studies, and discussion.
